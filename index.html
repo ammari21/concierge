@@ -61,6 +61,24 @@
         .gold-line {
             background: linear-gradient(90deg, rgba(212,220,232,0) 0%, rgba(212,220,232,0.55) 50%, rgba(212,220,232,0) 100%);
         }
+        /* Mandate / Comic Smooth Switcher */
+        .mandate-stage {
+            position: relative;
+            min-height: 250px;
+        }
+        .mandate-panel {
+            transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+                        filter 0.45s ease;
+        }
+        .mandate-panel.is-hidden {
+            opacity: 0;
+            transform: translateY(14px) scale(0.985);
+            filter: blur(4px);
+            pointer-events: none;
+            position: absolute;
+            inset: 0;
+        }
         /* Custom subtle scrollbar */
         ::-webkit-scrollbar {
             width: 6px;
@@ -154,20 +172,79 @@
             </p>
         </section>
 
-        <!-- 2. Editorial Core Message -->
-        <section class="border-y hairline-border bg-onyx-850/40">
-            <div class="max-w-3xl mx-auto px-5 sm:px-8 py-16 sm:py-24 text-center">
-                <span class="text-[11px] tracking-[0.2em] text-gold-500 uppercase font-brand block mb-4">
-                    THE MANDATE
-                </span>
-                <h2 class="text-2xl sm:text-3xl font-medium text-white mb-6">
-                    مرجعية هادئة في لحظة الضغط
-                </h2>
-                <p class="text-base sm:text-lg text-silver-300 font-light leading-[2]">
-                    في المواقف الطبية الحرجة أو أثناء إقامة أحد أفراد العائلة في المستشفى، لا يكون التحدي في غياب العلاج بقدر ما يكون في <span class="text-silver-100 font-medium">ارتباك المعلومة وتراكم القرارات تحت الضغط</span>. دورنا هو الحضور بصفة مهنية مستقلة لقراءة الملفات قبل التوقيع، قراءة أولويات الفحوصات والصور وتوضيح معناها، وتوضيح الصورة الكاملة لك ولأهلك — سواء داخل مستشفيات عمّان أو عبر متابعة موثّقة لمن هم خارج البلاد.
-                </p>
+        <!-- 2. Editorial Core Message + Interactive Comic Switcher -->
+        <section id="the-mandate" class="border-y hairline-border bg-onyx-850/40">
+            <div class="max-w-4xl mx-auto px-5 sm:px-8 py-16 sm:py-24">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
+                    <div class="text-center sm:text-right">
+                        <span class="text-[11px] tracking-[0.2em] text-gold-500 uppercase font-brand block mb-2">
+                            THE MANDATE
+                        </span>
+                        <h2 id="mandateHeading" class="text-2xl sm:text-3xl font-medium text-white">
+                            مرجعية هادئة في لحظة الضغط
+                        </h2>
+                    </div>
+
+                    <button type="button" id="toggleComicBtn" aria-pressed="false"
+                        class="self-center sm:self-auto inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-gold-500/40 bg-onyx-900/80 text-gold-400 text-xs sm:text-sm hover:bg-gold-500/10 hover:border-gold-400 transition-all duration-300 cursor-pointer">
+                        <span id="toggleComicLabel">عرض القصة المصوّرة</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h10m-10 6h16"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="mandate-stage">
+                    <!-- Text View -->
+                    <div id="mandateTextView" class="mandate-panel text-center max-w-3xl mx-auto">
+                        <p class="text-base sm:text-lg text-silver-300 font-light leading-[2]">
+                            في المواقف الطبية الحرجة أو أثناء إقامة أحد أفراد العائلة في المستشفى، لا يكون التحدي في غياب العلاج بقدر ما يكون في <span class="text-silver-100 font-medium">ارتباك المعلومة وتراكم القرارات تحت الضغط</span>. دورنا هو الحضور بصفة مهنية مستقلة لقراءة الملفات قبل التوقيع، قراءة أولويات الفحوصات والصور وتوضيح معناها، وتوضيح الصورة الكاملة لك ولأهلك — سواء داخل مستشفيات عمّان أو عبر متابعة موثّقة لمن هم خارج البلاد.
+                        </p>
+                    </div>
+
+                    <!-- Comic View -->
+                    <div id="mandateComicView" class="mandate-panel is-hidden">
+                        <div class="bg-onyx-950/90 border hairline-border rounded-2xl p-3 sm:p-5 shadow-2xl shadow-black/50">
+                            <div class="flex flex-wrap items-center justify-between gap-3 mb-3 px-1">
+                                <span id="comicPageTitle" class="text-xs sm:text-sm text-gold-400 font-medium">
+                                    ليلة في زحام الطوارئ — صفحة 1 من 5
+                                </span>
+                                <div class="flex items-center gap-2">
+                                    <button type="button" id="prevComicBtn"
+                                        class="px-3 py-1.5 rounded-lg border hairline-border text-xs text-silver-300 hover:border-gold-500/50 hover:text-white transition-colors cursor-pointer">
+                                        السابق
+                                    </button>
+                                    <button type="button" id="nextComicBtn"
+                                        class="px-3 py-1.5 rounded-lg border hairline-border text-xs text-silver-300 hover:border-gold-500/50 hover:text-white transition-colors cursor-pointer">
+                                        التالي
+                                    </button>
+                                    <button type="button" id="zoomComicBtn"
+                                        class="px-3 py-1.5 rounded-lg border border-gold-500/35 text-xs text-gold-400 hover:bg-gold-500/10 transition-colors cursor-pointer">
+                                        تكبير
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="relative overflow-hidden rounded-xl bg-onyx-900 border hairline-border">
+                                <img id="comicImage" src="./assets/comics/page-1.webp" alt="قصة مصورة: ليلة في زحام الطوارئ"
+                                    class="w-full max-h-[520px] object-contain mx-auto select-none transition-opacity duration-300">
+                            </div>
+
+                            <div id="comicDots" class="flex items-center justify-center gap-2 mt-4"></div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
+
+        <!-- Lightbox Modal for Comic Reading -->
+        <div id="comicLightbox" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-md items-center justify-center p-4">
+            <button type="button" id="closeLightboxBtn"
+                class="absolute top-5 left-5 px-4 py-2 rounded-full border border-gold-500/40 bg-onyx-900 text-gold-400 text-xs hover:bg-gold-500/10 cursor-pointer">
+                إغلاق ✕
+            </button>
+            <img id="lightboxImage" src="" alt="عرض مكبر للكوميك" class="max-w-full max-h-[90vh] object-contain rounded-xl border hairline-border">
+        </div>
 
         <!-- 3. Scope of Support (4 Minimal Cards) -->
         <section class="max-w-5xl mx-auto px-5 sm:px-8 py-20 sm:py-28">
@@ -473,7 +550,7 @@
         </p>
     </footer>
 
-    <!-- Interactive Script -->
+    <!-- Interactive Script: Intake Form -->
     <script>
         (function () {
             const form = document.getElementById('conciergeForm');
@@ -516,5 +593,102 @@
             });
         })();
     </script>
+
+    <!-- Interactive Script: Mandate / Comic Switcher -->
+    <script>
+        (function () {
+            const COMIC_PAGES = [
+                { src: './assets/comics/page-1.webp', title: 'ليلة في زحام الطوارئ — صفحة 1 من 5' },
+                { src: './assets/comics/page-2.webp', title: 'التفرّغ الكامل وقراءة الملف — صفحة 2 من 5' },
+                { src: './assets/comics/page-3.webp', title: 'اكتشاف التفاصيل الغائبة — صفحة 3 من 5' },
+                { src: './assets/comics/page-4.webp', title: 'المناقشة المهنية وتحديد الأولوية — صفحة 4 من 5' },
+                { src: './assets/comics/page-5.webp', title: 'التوثيق والاطمئنان — صفحة 5 من 5' }
+            ];
+
+            let currentIndex = 0;
+            let comicOpen = false;
+
+            const toggleBtn = document.getElementById('toggleComicBtn');
+            const toggleLabel = document.getElementById('toggleComicLabel');
+            const heading = document.getElementById('mandateHeading');
+            const textView = document.getElementById('mandateTextView');
+            const comicView = document.getElementById('mandateComicView');
+            const comicImg = document.getElementById('comicImage');
+            const comicTitle = document.getElementById('comicPageTitle');
+            const prevBtn = document.getElementById('prevComicBtn');
+            const nextBtn = document.getElementById('nextComicBtn');
+            const zoomBtn = document.getElementById('zoomComicBtn');
+            const dotsWrap = document.getElementById('comicDots');
+            const lightbox = document.getElementById('comicLightbox');
+            const lightboxImg = document.getElementById('lightboxImage');
+            const closeLightboxBtn = document.getElementById('closeLightboxBtn');
+
+            function renderDots() {
+                dotsWrap.innerHTML = '';
+                COMIC_PAGES.forEach((_, idx) => {
+                    const dot = document.createElement('button');
+                    dot.type = 'button';
+                    dot.className = idx === currentIndex
+                        ? 'w-6 h-1.5 rounded-full bg-gold-500 transition-all cursor-pointer'
+                        : 'w-2 h-1.5 rounded-full bg-onyx-700 hover:bg-silver-500 transition-all cursor-pointer';
+                    dot.setAttribute('aria-label', `صفحة ${idx + 1}`);
+                    dot.addEventListener('click', () => setPage(idx));
+                    dotsWrap.appendChild(dot);
+                });
+            }
+
+            function setPage(idx) {
+                currentIndex = (idx + COMIC_PAGES.length) % COMIC_PAGES.length;
+                const page = COMIC_PAGES[currentIndex];
+                comicImg.style.opacity = '0.25';
+                setTimeout(() => {
+                    comicImg.src = page.src;
+                    comicTitle.textContent = page.title;
+                    comicImg.style.opacity = '1';
+                }, 140);
+                renderDots();
+            }
+
+            function setComicMode(open) {
+                comicOpen = open;
+                toggleBtn.setAttribute('aria-pressed', String(open));
+                if (open) {
+                    textView.classList.add('is-hidden');
+                    comicView.classList.remove('is-hidden');
+                    heading.textContent = 'قصة مصوّرة من قلب الطوارئ';
+                    toggleLabel.textContent = 'العودة إلى نص THE MANDATE';
+                    renderDots();
+                } else {
+                    comicView.classList.add('is-hidden');
+                    textView.classList.remove('is-hidden');
+                    heading.textContent = 'مرجعية هادئة في لحظة الضغط';
+                    toggleLabel.textContent = 'عرض القصة المصوّرة';
+                }
+            }
+
+            toggleBtn.addEventListener('click', () => setComicMode(!comicOpen));
+            prevBtn.addEventListener('click', () => setPage(currentIndex - 1));
+            nextBtn.addEventListener('click', () => setPage(currentIndex + 1));
+
+            zoomBtn.addEventListener('click', () => {
+                lightboxImg.src = COMIC_PAGES[currentIndex].src;
+                lightbox.classList.remove('hidden');
+                lightbox.classList.add('flex');
+            });
+
+            closeLightboxBtn.addEventListener('click', () => {
+                lightbox.classList.add('hidden');
+                lightbox.classList.remove('flex');
+            });
+
+            lightbox.addEventListener('click', (e) => {
+                if (e.target === lightbox) {
+                    lightbox.classList.add('hidden');
+                    lightbox.classList.remove('flex');
+                }
+            });
+        })();
+    </script>
 </body>
+</html>
 </html>
